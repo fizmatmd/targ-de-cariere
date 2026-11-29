@@ -376,6 +376,14 @@ h2{font-size:3.3rem}h3{font-size:2.1rem}.kick{font-size:1.3rem}.sub{font-size:1.
 .ans .err{font-size:1.25rem;margin-top:.2rem;padding:.3rem .6rem;line-height:1.2}
 .ans .ah{padding:.3rem .8rem}
 .anss{gap:.3rem}.ans .ah{padding:.25rem .8rem}
+.ans.open{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.ans.open .ab{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;font-size:2rem;line-height:1.3;padding:.5rem 1.2rem}
+.ans.open .ab>div{margin:.25rem 0}
+.ans.open .ab .err{font-size:.85em;line-height:1.25;padding:.4rem .8rem}
+.sg .sit:last-child{grid-column:1/3;justify-self:center;width:50%}
+.ans.open .ab{line-height:1.2;padding:.3rem 1rem}
+.ans.open .ab>div{margin:.1rem 0}
+.ans.open .ab .err{margin-top:.3rem;padding:.3rem .7rem}
 </style></head><body>
 <div id="app">
 <header id="hud"><div class="logo"><i>√</i><span>Târgul de cariere</span></div><div class="ttl" id="ttl"></div><div class="chip" id="pace"></div><div class="chip" id="clk"></div><button class="ib" data-act="home" title="Ecran de start (H)">🏠</button><button class="ib" data-act="menu" title="Structura lecției (M)">☰</button></header>
@@ -663,7 +671,8 @@ const RANG=['7–10','3–6','0–2'],ICO=['🏆','🛠️','🔄'],PLS=['+2 plu
 R.verdict=s=>`<div class="vd3"><div class="row" style="align-items:flex-start;justify-content:space-between"><div><div class="kick">Realizarea sensului · 3 min</div><h2>Rezultatul angajatorului</h2><p class="sub">Baremul de puncte pentru rezultatul angajării · A 3 p + B 4 p + C 3 p = 10 p</p></div>${timerHTML(s,1)}</div>
  <div class="vb">${VERD.map((v,i)=>`<div class="vc" style="--c:${v[2]}"><div class="vh"><span class="vi">${ICO[i]}</span><span class="vn">${v[0]}</span></div><div class="vr">${RANG[i]}<small> p</small></div><div class="vd">${DSC[i]}</div><div class="vp">${PLS[i]}</div></div>`).join('')}</div></div>`;
 R.bilant=()=>`<div class="bil" style="--bg:url('${IMG.bil}')"><div class="kick">Reflecție · 1 min</div><h2>Bilanțul lecției</h2><div class="row bl"><div class="col grow bl1">${['Am înțeles că …','Mi-a fost greu să …','Formulele de calcul prescurtat mă ajută să …'].map(t=>`<div class="card pr">${t}</div>`).join('')}</div>
- <div class="bl2"><div class="bh">Situația care v-a surprins cel mai mult</div><div class="sg">${FIRME.map(f=>`<div class="sit ${S.vote[f.id]?'on':''}" style="--fc:${f.col}" data-act="vote2" data-id="${f.id}"><img src="${IMG[f.id]}" alt=""><div class="sl"><i>${f.ico}</i><span>${f.name}</span></div></div>`).join('')}<div class="sit thx">Fișele ștampilate se înapoiază elevilor. Mulțumesc pentru lucru!</div></div></div></div></div>`;
+ <div class="bl2"><div class="bh">Situația care v-a surprins cel mai mult</div><div class="sg">${FIRME.map(f=>`<div class="sit ${S.vote[f.id]?'on':''}" style="--fc:${f.col}" data-act="vote2" data-id="${f.id}"><img src="${IMG[f.id]}" alt=""><div class="sl"><i>${f.ico}</i><span>${f.name}</span></div></div>`).join('')}</div></div></div></div>`;
+function fitAns(){const b=$('.ans.open .ab');if(!b)return;let f=2.3;b.style.fontSize=f+'rem';while(f>1.2&&b.scrollHeight>b.clientHeight+1){f-=.1;b.style.fontSize=f.toFixed(1)+'rem'}}
 // ---- engine ----
 function render(na){const s=cur();const el=$('#stage');el.classList.toggle('flush',s.id=='start'||s.id=='masina'||s.id=='final');if(!na){el.style.animation='none';void el.offsetWidth;el.style.animation=''}
  el.innerHTML=(s.firm?R.firm(s):R[s.id](s));
@@ -671,7 +680,7 @@ function render(na){const s=cur();const el=$('#stage');el.classList.toggle('flus
  $('#tl').innerHTML=SC.map((x,i)=>`<div class="d ${i==S.i?'on':i<S.i?'done':''}" style="--w:${Math.max(x.min,.5)}" data-act="jump" data-i="${i}" title="${x.t}"></div>`).join('');
  $('#pv').style.visibility=S.i?'visible':'hidden';$('#nx').style.visibility=S.i<SC.length-1?'visible':'hidden';
  const nx=SC[S.i+1];$('#nx').textContent=nx?'Următoarea ▸':'';$('#pv').textContent='◂ Înapoi';
- tickUI();save();if(s.id=='masina'&&!S.mc)setTimeout(warpStart,30)}
+ fitAns();tickUI();save();if(s.id=='masina'&&!S.mc)setTimeout(warpStart,30)}
 function go(i){S.i=Math.max(0,Math.min(SC.length-1,i));render()}
 function tickUI(){const s=cur();
  $$('[data-tm]').forEach(e=>{const t=S.tm[e.dataset.tm];if(!t)return;e.textContent=fmt(t.rem);const d=(SC.find(x=>x.id==e.dataset.tm)||{}).dur;e.classList.toggle('low',t.rem<=10&&t.rem>0&&d>30)});
